@@ -1,13 +1,14 @@
 {
-  "name": "@shm-open/code-push-cli",
-  "version": "2.6.5",
+  "name": "@haiquang9994/code-push-cli",
+  "version": "2.6.6",
   "description": "Management CLI for the CodePush service",
   "main": "bin/cli.js",
   "scripts": {
     "start": "tsc --watch",
     "build": "rm -rf bin && tsc",
-    "release": "npm test && npm run build && standard-version && git push --follow-tags origin master && npm publish",
-    "test": "echo 'no tests'"
+    "release": "npm test && npm run build && standard-version",
+    "test": "echo 'no tests'",
+    "prepublishOnly": "npm run build"
   },
   "bin": {
     "code-push": "bin/cli.js"
@@ -15,9 +16,12 @@
   "files": [
     "bin/"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "repository": {
     "type": "git",
-    "url": "https://github.com/shm-open/code-push-cli"
+    "url": "https://github.com/haiquang9994/code-push-cli"
   },
   "keywords": [
     "code",
@@ -26,8 +30,8 @@
     "react-native",
     "react"
   ],
-  "homepage": "https://github.com/shm-open/code-push-cli",
-  "author": "shihuimiao",
+  "homepage": "https://github.com/haiquang9994/code-push-cli",
+  "author": "Nguyễn Hải Quang",
   "license": "MIT",
   "dependencies": {
     "backslash": "0.2.0",
